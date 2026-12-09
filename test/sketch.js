@@ -1,20 +1,11 @@
-// map 
-let map = L.map("map").setView([40.7175, -73.957], 15);
+let map = L.map("map", { zoomControl: false }).setView([40.7175, -73.957], 15);
+L.control.zoom({ position: "bottomleft" }).addTo(map);
 
-// actual id map
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
 
-// light gray, very minimal (gets blurry when zoomed in close)
-// L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-//   maxZoom: 19,
-//   maxNativeZoom: 16,
-//   attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, &copy; OpenStreetMap contributors"
-// }).addTo(map);
-
-// route
 let route = [
   [40.71270, -73.94153],
   [40.71256, -73.94317],
@@ -84,245 +75,226 @@ let route = [
   [40.71576, -73.96650]
 ];
 
-let line = L.polyline(route, { color: "purple", weight: 5 }).addTo(map);
-map.fitBounds(line.getBounds());
+L.polyline(route, { color: "white", weight: 8, opacity: 0.9 }).addTo(map);
+let line = L.polyline(route, { color: "#6b2fa0", weight: 4 }).addTo(map);
+map.fitBounds(line.getBounds(), { padding: [40, 40] });
+
 let pins = [
   {
     position: [40.71270, -73.94153],
-    title: "Start",
-    photo: "full.williamsburg/IMG_1590.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1590.jpeg",
+    desc: "The walk started with a construction lot, abandoned. This was one of many seen throughout the walk. This ties more into permitting and the city’s development. The city is constantly changing, and this is a prime example of that."
   },
   {
     position: [40.71263, -73.94220],
-    title: "Pin 2",
-    photo: "full.williamsburg/IMG_1611.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1611.jpeg",
+    desc: "The architectural contrast between the two bulidngs was ironic and dark."
   },
   {
     position: [40.71263, -73.94230],
-    title: "Pin 2",
-    photo:  "full.williamsburg/IMG_1612.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo:  "willmsburg/IMG_1612.jpeg",
+    desc: "A build on the contrast."
   },
   {
     position: [40.71257, -73.94279],
     title: "Pin 2",
-    photo: "full.williamsburg/IMG_1621.jpeg",
-    desc: "Write the history and your notes about this spot here."
-  },
-  {
-    position: [40.71251, -73.94343],
-    title: "Pin 2",
-    photo: "full.williamsburg/IMG_1623.jpeg",
-    desc: "Write the history and your notes about this spot here."
-  },
-  {
-    position: [40.71240, -73.94463],
-    title: "Pin 3",
-    photo: "photo2.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1621.jpeg",
+    desc: "Further emphasis on the architecture, alongside the Citi Bike riders. Citi Bike usage has drastically increased within the last 5 years, especially following a major expansion into the outer boroughs that was announced under the de Blasio administration and continued under Adams."
   },
   {
     position: [40.71232, -73.94541],
-    title: "Pin 2",
-    photo: "full.williamsburg/IMG_1630.jpeg",    
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1630.jpeg",    
+    desc: "Emphasis on another empty lot."
   },
   {
     position: [40.71213, -73.94716],
-    title: "Pin 4",
-    photo: "full.williamsburg/IMG_1639.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1639.jpeg",
+    desc: "Contrast between architecture right on the intersection of Leonard and Powell St."
   },
   {
     position: [40.71326, -73.94915],
-    title: "Pin 5",
-    photo: "full.williamsburg/IMG_1648.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1648.jpeg",
+    desc: "A person takes out a bike from a Citi Bike dock, a small moment that reflects a much bigger shift in how New Yorkers get around. Citi Bike ridership more than doubled between 2019 and 2024, and riders took more than 45 million trips in 2025, about 70% of them on e-bikes. With personal bikes locked up in the foreground and shared bikes docked across the street, the photo shows how much cycling is part of daily life in Williamsburg."
   },
   {
     position: [40.71398, -73.94928],
-    title: "Pin 6",
-    photo: "full.williamsburg/IMG_1650.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1650.jpeg",
+    desc: "Pre-war walk-up apartment buildings with brick facades, carved stone details and iron fire escapes, which was very typical of New York's early 20th century housing."
   },
   {
     position: [40.71648, -73.94967],
-    title: "Pin 7",
-    photo: "full.williamsburg/IMG_1654.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1654.jpeg",
+    desc: "The contrast in architecture became more apparant at this point of the walk. There was an increase in modern, new residentials, especially inching closer to McCarren Park."
   },
   {
     position: [40.71708, -73.94979],
-    title: "Pin 8",
-    photo: "full.williamsburg/IMG_1656.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1656.jpeg",
+    desc: "Another construction plot with a new residential."
   },
   {
     position: [40.71789, -73.94990],
-    title: "Pin 9",
-    photo: "full.williamsburg/IMG_1663.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1663.jpeg",
+    desc: "A peek at the pieces inside a local furniture gallery. You could find sculptural decor and art."
   },
   {
     position: [40.71914, -73.95013],
-    title: "Pin 3: The Park",
-    photo: "full.williamsburg/IMG_1666.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1665.jpeg",
+    desc: "A flashy residential off McCarren Park."
   },
   {
     position: [40.72170, -73.95055],
-    title: "Pin 4: The Park",
-    photo: "full.williamsburg/IMG_1673.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1673.jpeg",
+    desc: "At the corner of Lormier and Driggs was a busy restaurant space packed with majority big groups of people."
   },
   {
     position: [40.72295, -73.95123],
-    title: "Pin 4",
-    photo: "full.williamsburg/IMG_1677.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1677.jpeg",
+    desc: "The architectural contrast."
   },
   {
     position: [40.72345, -73.95153],
-    title: "Pin 5",
-    photo: "full.williamsburg/IMG_1678.jpeg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1680.jpeg",
+    desc: "Another busy intersection off Nassau Avenue."
   },
   {
     position: [40.72114, -73.95410],
     title: "Pin 7",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1684.jpeg",
   },
   {
     position: [40.72028, -73.95501],
-    title: "Pin 8",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1687.jpeg",
   },
   {
     position: [40.71955, -73.95581],
-    title: "Pin 9",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1691.mov",
+    desc: "A busy intersection on Bedford and N 10th Street. A very loud and packed corner with people and constant movement. This is a big shift from the quieter residential blocks earlier in the walk."
   },
   {
     position: [40.71937, -73.95597],
-    title: "Pin 10",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1692.jpeg",
+    desc: "A closed off deli."
   },
   {
     position: [40.71686, -73.95869],
-    title: "Pin 11",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1697.jpeg",
   },
   {
     position: [40.71674, -73.95881],
-    title: "Pin 12",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1698.jpeg",
   },
   {
     position: [40.71632, -73.95925],
-    title: "Pin 13",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
-  },
-  {
-    position: [40.71624, -73.95936],
-    title: "Pin 14",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1699.jpeg",
+    desc: "Whole Foods stacked in a flashy, glass building with both Equinox and Citibank."
   },
   {
     position: [40.71587, -73.95975],
-    title: "Pin 15",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1704.jpeg",
+    desc: "Says enough."
   },
   {
     position: [40.71592, -73.96057],
     title: "Pin 16",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1709.jpeg",
   },
   {
     position: [40.71650, -73.96151],
-    title: "Pin 17",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1715.mov",
   },
   {
     position: [40.71724, -73.96269],
-    title: "Pin 18",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1721.jpeg",
+    desc: "New residential building, with new potential retail space on the ground floor. The building is a prime example of the continuous change in character and how upscale this part of Williamsburg has become."
   },
   {
     position: [40.71734, -73.96272],
-    title: "Pin 19",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1722.jpeg",
   },
   {
     position: [40.71694, -73.96314],
-    title: "Pin 20",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
-  },
+    photo: "willmsburg/IMG_1725.jpeg",
+ },
   {
     position: [40.71603, -73.96411],
-    title: "Pin 21",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1730.jpeg",
   },
   {
     position: [40.71579, -73.96433],
-    title: "Pin 22",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1733.jpeg",
   },
   {
     position: [40.71643, -73.96731],
-    title: "Pin 23",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
-  },
-  {
-    position: [40.71411, -73.96765],
-    title: "Pin 24",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1762.jpeg",
   },
   {
     position: [40.71576, -73.96624],
-    title: "Pin 24",
-    photo: "photo4.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1769.jpeg",
+    desc: "A massive, new residential/office space in the works. Its estimated time completion is aimed for Fall 2030."
   },
-
   {
     position: [40.71576, -73.96650],
-    title: "End",
-    photo: "photo5.jpg",
-    desc: "Write the history and your notes about this spot here."
+    photo: "willmsburg/IMG_1766.mov",
+    desc: "The walk ends surrounded this construction space, with new studios, yoga spaces, flashy storefronts, etc. It's all designed to catch the eye of newcomers. The two 50-story towers at 280 Kent Avenue will add 1,262 apartments to the waterfront." 
   }
 ];
 
 let panel = document.getElementById("panel");
-let panelTitle = document.getElementById("panel-title");
 let panelPhoto = document.getElementById("panel-photo");
+let panelVideo = document.getElementById("panel-video");
 let panelDesc = document.getElementById("panel-desc");
-let closeButton = document.getElementById("close-button");
+
+// voice memo player (shows up under the description)
+let panelAudio = document.createElement("audio");
+panelAudio.src = "willmsburg/voicerec.m4a";
+panelAudio.controls = true;
+panelAudio.style.width = "100%";
+panelAudio.style.display = "none";
+panelDesc.after(panelAudio);
+
+let currentPin = -1;
+
+function isVideo(file) {
+  return file.endsWith(".mov") || file.endsWith(".mp4");
+}
 
 function openPanel(p) {
-  panelTitle.innerHTML = p.title;
-  panelPhoto.src = p.photo;
-  panelDesc.innerHTML = p.desc;
-  panel.classList.add("open");   // adding "open" makes it slide in
+  panelDesc.innerHTML = p.desc || "";
+  panelDesc.style.display = p.desc ? "block" : "none";
+
+  // pins 15-23 play the voice memo
+  let pinNumber = currentPin + 1;
+  let hasMemo = pinNumber >= 15 && pinNumber <= 23;
+
+  panelVideo.muted = hasMemo; // so video sound doesn't talk over the memo
+
+  if (isVideo(p.photo)) {
+    panelPhoto.style.display = "none";
+    panelVideo.style.display = "block";
+    panelVideo.src = p.photo;
+    panelVideo.play();
+  } else {
+    panelVideo.pause();
+    panelVideo.style.display = "none";
+    panelPhoto.style.display = "block";
+    panelPhoto.src = p.photo;
+  }
+
+  if (hasMemo) {
+    panelAudio.style.display = "block";
+    panelAudio.play();
+  } else {
+    panelAudio.style.display = "none";
+    panelAudio.pause();
+  }
+
+  panel.classList.add("open");
+}
+
+function showPin(i) {
+  currentPin = i;
+  openPanel(pins[i]);
+  zoomToPin(pins[i].position);
 }
 
 function closePanel() {
@@ -330,11 +302,26 @@ function closePanel() {
     return;
   }
   panel.classList.remove("open");
-  map.flyToBounds(line.getBounds());
+  panelVideo.pause();
+  panelAudio.pause();
+  currentPin = -1;
+  map.flyToBounds(line.getBounds(), { padding: [40, 40] });
 }
 
-closeButton.onclick = closePanel;
 map.on("click", closePanel);
+
+document.addEventListener("keydown", function (event) {
+  if (event.key == "ArrowUp") {
+    if (currentPin < pins.length - 1) {
+      showPin(currentPin + 1);
+    }
+  }
+  if (event.key == "ArrowDown") {
+    if (currentPin > 0) {
+      showPin(currentPin - 1);
+    }
+  }
+});
 
 function zoomToPin(position) {
   let zoom = 18; // how close to zoom (bigger = closer)
@@ -347,10 +334,52 @@ function zoomToPin(position) {
 
 for (let i = 0; i < pins.length; i++) {
   let p = pins[i];
-  let marker = L.marker(p.position).addTo(map);
+
+  let icon = L.divIcon({
+    className: "pin",
+    html: i + 1,
+    iconSize: [28, 28]
+  });
+
+  let marker = L.marker(p.position, { icon: icon }).addTo(map);
 
   marker.on("click", function () {
-    openPanel(p);
-    zoomToPin(p.position);
+    showPin(i);
   });
+  
+  // fullscreen: button or F key
+function toggleFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    document.documentElement.requestFullscreen();
+  }
+}
+
+let fullscreenControl = L.control({ position: "bottomleft" });
+
+fullscreenControl.onAdd = function () {
+  let box = L.DomUtil.create("div", "leaflet-bar");
+  let button = L.DomUtil.create("a", "", box);
+  button.href = "#";
+  button.innerHTML = "⛶";
+  button.title = "Fullscreen (F)";
+
+  L.DomEvent.disableClickPropagation(box); // so it doesn't close the panel
+  L.DomEvent.on(button, "click", function (event) {
+    L.DomEvent.preventDefault(event);
+    toggleFullscreen();
+  });
+
+  return box;
+};
+
+fullscreenControl.addTo(map);
+
+document.addEventListener("keydown", function (event) {
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key.toLowerCase() == "f") {
+    toggleFullscreen();
+  }
+});
 }

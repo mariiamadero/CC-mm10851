@@ -2,88 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>My Williamsburg Walk</title>
-
-    <!-- Leaflet is a free library that makes real maps you can drag and zoom -->
+    <title>Williamsburg Walkthrough</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <style>
-      body { margin: 0; }
-      /* the map fills the whole window */
-      #map { height: 100vh; width: 100%; }
-
-      /* MONOTONE MAP: this only changes the map pictures, not the pins
-         or route.
-         grayscale(100%) removes all the color
-         contrast(75%)   makes the details less sharp, so they fade back
-         brightness(112%) lightens everything
-         To make it fainter, lower the contrast number (like 60%).
-         To make it stronger, raise it (like 90%).
-         To go back to the normal map, delete this whole block. */
-      .leaflet-tile-pane {
-        filter: grayscale(100%) contrast(75%) brightness(112%);
-      }
-
-      /* the side panel sits on top of the left 40% of the screen.
-         translateX(-100%) hides it off the left edge */
-      #panel {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 40%;
-        height: 100%;
-        background: white;
-        z-index: 1000;
-        overflow-y: auto;
-        box-shadow: 4px 0 12px rgba(0, 0, 0, 0.3);
-        transform: translateX(-100%);
-        transition: transform 0.6s;   /* makes it slide instead of jump */
-      }
-
-      /* when the panel has the word "open", it slides into view */
-      #panel.open { transform: translateX(0); }
-
-      /* (new) the photo keeps its original shape.
-         width: 100%  fills the panel from side to side
-         height: auto lets the photo decide its own height, so it is never stretched
-         max-height   stops very tall photos from taking over the whole panel
-         object-fit: contain shows the WHOLE photo with nothing cropped
-         background   is the light gray you see beside a tall photo */
-      #panel-photo {
-        width: 100%;
-        height: auto;
-        max-height: 70vh;
-        object-fit: contain;
-        background: #eee;
-        display: block;
-      }
-
-      #panel-title { margin: 20px 20px 10px 20px; font-family: Helvetica, sans-serif; }
-      #panel-desc { margin: 0 20px 20px 20px; font-family: Helvetica, sans-serif; line-height: 1.5; }
-
-      /* the X button in the top right of the panel */
-      #close-button {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        width: 40px;
-        height: 40px;
-        border: none;
-        border-radius: 8px;
-        background: white;
-        font-size: 20px;
-        cursor: pointer;
-      }
-    </style>
   </head>
   <body>
     <div id="map"></div>
-
-    <!-- the side panel, empty until you click a pin -->
     <div id="panel">
-      <button id="close-button">X</button>
       <img id="panel-photo" src="">
+      <video id="panel-video" controls></video>
       <h2 id="panel-title"></h2>
       <p id="panel-desc"></p>
     </div>
