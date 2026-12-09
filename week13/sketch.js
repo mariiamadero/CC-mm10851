@@ -6,19 +6,16 @@ let faces = [];
 let options = { maxFaces: 1, refineLandmarks: false, flipped: false };
 let liquors = ["tequila", "vodka", "wine"];
 let drinks = [
-  ["margarita", "paloma", "tequila sunrise"],   // tequila drinks
-  ["moscow mule", "cosmopolitan", "espresso martini"], // vodka drinks
-  ["red wine", "white wine", "sparkling wine"]   // wine
+  ["margarita", "paloma", "tequila sunrise"], // tequila 
+  ["moscow mule", "cosmopolitan", "espresso martini"], // vodka 
+  ["red wine", "white wine", "sparkling wine"] // wine
 ];
 let drinkColors = [
-  [[200, 230, 80], [255, 130, 120], [255, 150, 40]],  // margarita, paloma, tequila sunrise
-  [[230, 210, 120], [220, 40, 90], [60, 35, 25]],     // moscow mule, cosmopolitan, espresso martini
-  [[130, 20, 40], [240, 230, 150], [250, 235, 170]]   // red wine, white wine, sparkling wine
+  [[200, 230, 80], [255, 130, 120], [255, 150, 40]], // margarita, paloma, tequila sunrise
+  [[230, 210, 120], [220, 40, 90], [60, 35, 25]], // moscow mule, cosmopolitan, espresso martini
+  [[130, 20, 40], [240, 230, 150], [250, 235, 170]] // red wine, white wine, sparkling wine
 ];
 
-// recipes line up with the drinks list above
-// each one is [name, "bottle" or "cup", perfect amount in oz, color]
-// the FIRST ingredient is always the alcohol that decides how strong it is
 let recipes = [
   [ // tequila drinks
     [["tequila", "bottle", 2, [235, 215, 150]], ["triple sec", "cup", 1, [255, 190, 90]], ["lime juice", "cup", 1, [170, 220, 60]]],
@@ -40,38 +37,38 @@ let recipes = [
 // where the ingredients sit on screen
 let spots = [[80, 220], [560, 220], [190, 220], [450, 220]];
 
-let stage = 0;          // 0 = pick a liquor, 1 = pick a drink, 2 = make it, 3 = drink it, 4 = blackout
+let stage = 0; 
 let chosenLiquor = 0;
 let chosenDrink = 0;
-let lastChoice = -1;    // which menu box you were pointing at last frame
-let dwellTimer = 0;     // counts frames you hold still on one box
-let level = 100;        // how full the glass is (100 = full, 0 = empty)
-let waveAmount = 0;     // how wavy  screen is
+let lastChoice = -1;  
+let dwellTimer = 0; 
+let level = 100; // how full glass is
+let waveAmount = 0; // how wavy screen is
 let cnv;
 
 // making the drink
-let step = 0;           // which ingredient you're on
-let poured = [];        // how much of each ingredient is in the cup
-let grabbing = false;   // are you holding the ingredient
-let openFrames = 0;     // counts frames your hand is not a fist
+let step = 0; // which ingredient you're on
+let poured = []; // how much of each ingredient is in cup
+let grabbing = false;
+let openFrames = 0; 
 let pouring = false;
-let mixAmount = 0;      // 0 = not mixed, 100 = mixed
+let mixAmount = 0; // 0 = not mixed, 100 = mixed
 let lastStirX = 0;
-let strength = "right"; // "weak", "right", or "strong"
+let strength = "right";
 let blackoutStart = 0;
 let lastStirY = 0;
-let lastFistX = 0;      // where your fist was last (to check where you dropped the garnish)
+let lastFistX = 0;
 let lastFistY = 0;
-let drinksHad = 0;      // tally of drinks you've had
+let drinksHad = 0; // tally of drinks 
 
-// which drinks get shaken instead of stirred (same layout as the drinks list)
+// which drinks shaken vs stirred
 let shaken = [
-  [true, false, false],   // margarita is shaken
-  [false, true, true],    // cosmopolitan + espresso martini are shaken
+  [true, false, false], // margarita is shaken
+  [false, true, true], // cosmopolitan + espresso martini are shaken
   [false, false, false]
 ];
 
-// garnishes are [name, shape, color], null = no garnish (same layout as the drinks list)
+// garnishes/none
 let garnishes = [
   [["lime wedge", "wedge", [170, 220, 60]], ["lime wedge", "wedge", [170, 220, 60]], ["cherry", "cherry", [200, 20, 40]]],
   [["lime wedge", "wedge", [170, 220, 60]], ["orange peel", "wedge", [255, 150, 30]], ["coffee beans", "beans", [70, 40, 25]]],
@@ -79,14 +76,13 @@ let garnishes = [
 ];
 let garnishSpot = [320, 120];
 
-// sounds: put your own files next to sketch.js (change the names here if yours are different)
-let pourFile = "pour.mp3";
-let shakeFile = "shake.mp3";
-let dingFile = "ding.wav";
+// sounds
+let pourFile = "assets/Pour.m4a";
+let shakeFile = "assets/shakes.m4a";
 let pourSnd;
 let shakeSnd;
 let dingSnd;
-let mixingTimer = 0;    // keeps the shake sound going between shakes
+let mixingTimer = 0;
 
 async function setup() {
   cnv = createCanvas(640, 480);
@@ -109,15 +105,15 @@ function draw() {
   background(220);
 
   let gesture = "none";
-  let pointX = 0;      // where your index finger is (flipped to match the mirror)
+  let pointX = 0; // where your index finger is 
   let pointY = 0;
-  let handX = 0;       // the middle of your hand
+  let handX = 0; // middle of ur hand
   let handY = 0;
 
   if (hands.length > 0) {
     let h = hands[0];
 
-    // check which fingers are up (true or false for each)
+    // check which fingers are up 
     let indexUp = fingerIsUp(h.index_finger_tip, h.index_finger_pip, h.wrist);
     let middleUp = fingerIsUp(h.middle_finger_tip, h.middle_finger_pip, h.wrist);
 
@@ -132,22 +128,18 @@ function draw() {
     handX = h.middle_finger_mcp.x;
     handY = h.middle_finger_mcp.y;
   }
-  // start screen
-  /* will b added here
-  game like effect*/
 
-  // fist = holding drink
   let holding = (stage == 3 && gesture == "fist");
 
-  // point at top menu and hold to pick
+  // point at top
   if (stage < 2 && gesture == "point" && pointY < 150) {
     let choice = floor(pointX / (width / 3));
     choice = constrain(choice, 0, 2);
 
     if (choice == lastChoice) {
-      dwellTimer = dwellTimer + 1;  // still on the same box
+      dwellTimer = dwellTimer + 1; // still on same box
     } else {
-      dwellTimer = 0;               // moved to a new box, start over
+      dwellTimer = 0;
       lastChoice = choice;
     }
 
@@ -168,7 +160,7 @@ function draw() {
     lastChoice = -1;
   } //addint boops ??? to selection
 
-  // pouring + mixing (flip handX so it matches the mirror)
+  // pouring + mixing 
   if (stage == 2) {
     makeDrink(gesture, width - handX, handY);
   }
@@ -181,7 +173,7 @@ function draw() {
   // drink clsoe to mouth
   let drinking = false;
   if (holding && faces.length > 0) {
-    let mouth = faces[0].keypoints[13]; // point 13 is the middle of the lips
+    let mouth = faces[0].keypoints[13]; // point 13 is middle of lips
     if (dist(handX, handY, mouth.x, mouth.y) < 120) {
       drinking = true;
     }
@@ -215,14 +207,14 @@ function draw() {
     }
   }
 
-  // waves calm down (weak drinks calm down way faster)
+  // waves calm down
   if (strength == "weak") {
     waveAmount = waveAmount * 0.92;
   } else {
     waveAmount = waveAmount * 0.99;
   }
 
-  // start mirroring (move to the right edge, then flip left-right)
+  // start mirroring 
   push();
   translate(width, 0);
   scale(-1, 1);
@@ -286,24 +278,24 @@ function makeDrink(gesture, x, y) {
     lastFistY = y;
   }
 
-  // all poured, now stir or shake
+  // stir or shake
   if (step >= recipe.length) {
     if (mixAmount < 100) {
       let before = mixAmount;
 
       if (shaken[chosenLiquor][chosenDrink]) {
-        // shake = move your fist up and down
+        // shake = move fist up and down
         if (gesture == "fist" && dist(x, y, 320, 260) < 170) {
           let moved = abs(y - lastStirY);
-          if (moved > 6) {   // ignore tiny shaky movements
+          if (moved > 6) { // ignore tiny shaky movements
             mixAmount = mixAmount + min(moved, 40) / 20;
           }
         }
       } else {
-        // stir = move your fist side to side
+        // stir = move fist side to side
         if (gesture == "fist" && dist(x, y, 320, 330) < 120) {
           let moved = abs(x - lastStirX);
-          if (moved > 4) {   // ignore tiny shaky movements
+          if (moved > 4) { // ignore tiny shaky movements
             mixAmount = mixAmount + min(moved, 30) / 15;
           }
         }
@@ -311,7 +303,7 @@ function makeDrink(gesture, x, y) {
       lastStirX = x;
       lastStirY = y;
 
-      // you moved, so keep the shake sound on for a few more frames
+      // keeping shake sound on for a few more frames
       if (mixAmount > before) {
         mixingTimer = 8;
       }
@@ -325,7 +317,7 @@ function makeDrink(gesture, x, y) {
       return;
     }
 
-    // last step: garnish. pick it up, then let go over the cup
+    // garnish
     if (!grabbing && gesture == "fist" && dist(x, y, garnishSpot[0], garnishSpot[1]) < 60) {
       grabbing = true;
       openFrames = 0;
@@ -337,7 +329,7 @@ function makeDrink(gesture, x, y) {
         openFrames = openFrames + 1;
         if (openFrames > 12) {
           grabbing = false;
-          // only counts if you let go over the cup
+          // only counts if you let go over cup
           if (dist(lastFistX, lastFistY, 320, 340) < 90) {
             finishDrink();
           }
@@ -350,7 +342,7 @@ function makeDrink(gesture, x, y) {
   let spot = spots[step];
   let perfect = recipe[step][2];
 
-  // fist on the glowing ingredient = pick it up
+  // fist on glowing ingredient = pick it up
   if (!grabbing && gesture == "fist" && dist(x, y, spot[0], spot[1]) < 60) {
     grabbing = true;
     openFrames = 0;
@@ -359,7 +351,7 @@ function makeDrink(gesture, x, y) {
   if (grabbing) {
     if (gesture == "fist") {
       openFrames = 0;
-      // hold it above the cup to pour
+      // hold it above cup to pour
       if (abs(x - 320) < 50 && y > 100 && y < 300) {
         pouring = true;
         // takes about 2.5 seconds to pour the perfect amount
@@ -367,7 +359,7 @@ function makeDrink(gesture, x, y) {
         poured[step] = min(poured[step] + amount, perfect * 2);
       }
     } else {
-      // wait a few frames so a camera glitch doesn't drop it
+      // wait a few frames
       openFrames = openFrames + 1;
       if (openFrames > 12) {
         grabbing = false;
@@ -395,7 +387,7 @@ function finishDrink() {
     strength = "right";
   }
   stage = 3;
-  playSound(dingSnd);   // ding! ready to drink
+  playSound(dingSnd); // ding! ready to drink
 }
 
 function drawMaking(gesture, x, y) {
@@ -407,7 +399,7 @@ function drawMaking(gesture, x, y) {
     totalSteps = recipe.length + 1; // +1 for mixing
   }
   if (garnish != null) {
-    totalSteps = totalSteps + 1;    // +1 for garnish
+    totalSteps = totalSteps + 1; // +1 for garnish
   }
 
   // title
@@ -433,7 +425,7 @@ function drawMaking(gesture, x, y) {
       drawIngredient(recipe[i], spot[0], spot[1], 0);
     }
 
-    // label (one word per line so it fits)
+    // label 
     noStroke();
     fill(255);
     textSize(8);
@@ -454,7 +446,7 @@ function drawMaking(gesture, x, y) {
     if (grabbing) {
       let held = recipe[step];
       if (pouring) {
-        // stream comes out of the bottle and lands on the liquid in the cup
+        // stream + lands in cup 
         let landX = constrain(x, 290, 350);
         let surface = liquidTop(recipe);
         stroke(held[3][0], held[3][1], held[3][2]);
@@ -462,7 +454,7 @@ function drawMaking(gesture, x, y) {
         line(x, y + 15, landX, surface);
         noStroke();
         fill(held[3][0], held[3][1], held[3][2]);
-        ellipse(landX, surface, 14, 5);   // little splash
+        ellipse(landX, surface, 14, 5); // little splash
         drawIngredient(held, x + 45, y, -1.9); // tipped over
         showInstructions("pouring... stop in the green zone", "open your hand when done");
       } else {
@@ -536,9 +528,9 @@ function drawShaker(x, y) {
   stroke(255);
   strokeWeight(3);
   fill(190, 195, 205);
-  quad(-20, -20, 20, -20, 14, 35, -14, 35);  // body
+  quad(-20, -20, 20, -20, 14, 35, -14, 35); // body
   fill(150, 155, 165);
-  rect(-14, -36, 28, 16, 4);                 // cap
+  rect(-14, -36, 28, 16, 4); // cap
   pop();
 }
 
@@ -587,7 +579,6 @@ function loadSounds() {
   pourSnd.loop = true;
   shakeSnd = new Audio(shakeFile);
   shakeSnd.loop = true;
-  dingSnd = new Audio(dingFile);
 }
 
 // play once from the start
@@ -602,7 +593,7 @@ function playSound(snd) {
   }
 }
 
-// keep a sound looping while "on" is true, stop it when it's false
+// keep sound looping while on is true
 function loopSound(snd, on) {
   if (!snd) {
     return;
@@ -617,7 +608,7 @@ function loopSound(snd, on) {
   }
 }
 
-// where the top of the liquid is in the cup
+// where top of the liquid is in the cup
 function liquidTop(recipe) {
   let total = 0;
   let filled = 0;
@@ -628,7 +619,7 @@ function liquidTop(recipe) {
   return 400 - min((filled / total) * 70, 90);
 }
 
-// draws a bottle or a little cup, tilt is used when pouring
+// draws a bottle and tilt when pouring
 function drawIngredient(thing, x, y, tilt) {
   let type = thing[1];
   let c = thing[3];
@@ -641,28 +632,26 @@ function drawIngredient(thing, x, y, tilt) {
   fill(c[0], c[1], c[2]);
 
   if (type == "bottle") {
-    rect(-22, -20, 44, 70, 8);  // body
-    rect(-8, -48, 16, 28);      // neck
+    rect(-22, -20, 44, 70, 8); // body
+    rect(-8, -48, 16, 28); // neck
     fill(255);
     noStroke();
-    rect(-16, 2, 32, 22);       // label
+    rect(-16, 2, 32, 22); // label
   } else {
     quad(-28, -25, 28, -25, 20, 30, -20, 30);
   }
   pop();
 }
 
-// the cup you're mixing into
+// cup mixing into
 function drawMixingCup(recipe) {
   let total = 0;
   for (let i = 0; i < recipe.length; i++) {
     total = total + recipe[i][2];
   }
 
-  // while shaking, the drink is in the shaker so the cup looks empty
   let shaking = shaken[chosenLiquor][chosenDrink] && step >= recipe.length && mixAmount < 100;
 
-  // stack each ingredient as a layer
   noStroke();
   let bottom = 400;
   for (let i = 0; i < recipe.length; i++) {
@@ -676,7 +665,7 @@ function drawMixingCup(recipe) {
     bottom = bottom - tall;
   }
 
-  // stirring blends the layers into the final color
+  // stirring blends layers into final col
   if (mixAmount > 0 && !shaking) {
     let c = drinkColors[chosenLiquor][chosenDrink];
     fill(c[0], c[1], c[2], mixAmount * 2.55);
@@ -689,7 +678,7 @@ function drawMixingCup(recipe) {
   rect(280, 310, 80, 90);
 }
 
-// shows how much you've poured, green = just right
+// shows how much poured .. green = just right
 function drawMeter(amount, perfect) {
   let full = perfect * 2;
 
@@ -727,7 +716,7 @@ function drawBlackout() {
 
   // wake up and start over
   if (time > 6000) {
-    drinksHad = 0;   // blacking out restarts your drinks
+    drinksHad = 0; // blacking out restarts
     stage = 0;
     level = 100;
     waveAmount = 0;
@@ -782,7 +771,6 @@ function drawGlass(x, y) {
 }
 
 // returns true if finger is stretched out
-// finger that's up has its tip farther from the wrist than its middle joint.
 function fingerIsUp(tip, joint, wrist) {
   return dist(tip.x, tip.y, wrist.x, wrist.y) > dist(joint.x, joint.y, wrist.x, wrist.y);
 }
